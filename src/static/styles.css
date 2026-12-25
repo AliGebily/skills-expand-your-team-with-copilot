@@ -32,6 +32,61 @@
   --info-light: #d1ecf1;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b6c4ff;
+  --primary-light: #5268a8;
+  --primary-dark: #758bd0;
+  --background: #151922;
+  --surface: #222936;
+  --text-primary: #f0f2f7;
+  --text-secondary: #bec7d6;
+  --border: #465164;
+  --border-light: #343e4e;
+  --border-focus: #7d8da8;
+  --success: #82d890;
+  --warning: #ffbf64;
+  --error: #ff9595;
+}
+
+[data-theme="dark"] header {
+  background-color: #293865;
+}
+
+[data-theme="dark"] button,
+[data-theme="dark"] .search-box button,
+[data-theme="dark"] .category-filter.active,
+[data-theme="dark"] .day-filter.active,
+[data-theme="dark"] .time-filter.active {
+  background-color: #405995;
+}
+
+[data-theme="dark"] .category-filter,
+[data-theme="dark"] .day-filter,
+[data-theme="dark"] .time-filter {
+  background-color: var(--background);
+}
+
+[data-theme="dark"] .category-filter.active,
+[data-theme="dark"] .day-filter.active,
+[data-theme="dark"] .time-filter.active,
+[data-theme="dark"] .category-filter:hover,
+[data-theme="dark"] .day-filter:hover,
+[data-theme="dark"] .time-filter:hover {
+  background-color: #405995;
+  color: white;
+}
+
+[data-theme="dark"] input:not([type="hidden"]) {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+[data-theme="dark"] input::placeholder {
+  color: var(--text-secondary);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -614,9 +669,14 @@ footer {
 
 /* User controls in header */
 #user-controls {
-  position: absolute;
-  top: 10px;
-  right: 15px;
+  order: -1;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 15px 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 #user-status {
@@ -648,6 +708,11 @@ footer {
 
 .icon-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+#theme-toggle[aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 1px;
 }
 
 .user-icon {
