@@ -41,6 +41,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentDay = "";
   let currentTimeRange = "";
 
+  const sharedActivity = new URLSearchParams(window.location.search).get("activity");
+  if (sharedActivity) {
+    searchInput.value = sharedActivity;
+    searchQuery = sharedActivity;
+  }
+
   // Authentication state
   let currentUser = null;
 
@@ -472,6 +478,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function addSharingLinks(activityCard, name) {
+    const activityUrl = new URL(window.location.pathname, window.location.origin);
+    activityUrl.searchParams.set("activity", name);
+    const message = `Check out ${name} at Mergington High School!`;
+    const facebookUrl = new URL("https://www.facebook.com/sharer/sharer.php");
+    facebookUrl.searchParams.set("u", activityUrl.href);
+    const whatsappUrl = new URL("https://api.whatsapp.com/send");
+    whatsappUrl.searchParams.set("text", `${message} ${activityUrl.href}`);
+    const emailParams = new URLSearchParams({
+      subject: `Check out ${name}`,
+      body: `${message}\n\n${activityUrl.href}`,
+    });
+
+    const sharing = document.createElement("div");
+    sharing.className = "activity-sharing";
+    sharing.setAttribute("role", "group");
+    sharing.setAttribute("aria-label", `Share ${name}`);
+
+    const label = document.createElement("span");
+    label.textContent = "Share:";
+    sharing.appendChild(label);
+
+    [
+      { label: "WhatsApp", href: whatsappUrl.href, external: true },
+      { label: "Facebook", href: facebookUrl.href, external: true },
+      { label: "Email", href: `mailto:?${emailParams}` },
+    ].forEach(({ label, href, external }) => {
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = href;
+      link.setAttribute("aria-label", `Share ${name} via ${label}`);
+      if (external) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      sharing.appendChild(link);
+    });
+
+    activityCard.appendChild(sharing);
+  }
+
   // Function to render a single activity card
   function renderActivityCard(name, details) {
     const activityCard = document.createElement("div");
@@ -587,6 +634,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    addSharingLinks(activityCard, name);
     activitiesList.appendChild(activityCard);
   }
 
